@@ -1,0 +1,66 @@
+{
+  "version": "2.0",
+  "edition": "PUBLIC",
+  "images": [
+    {
+      "name": "bootloader.bin",
+      "address": 4096,
+      "size": 23488,
+      "md5": "9e3fbc3cbe6fc54edb4e819edcab799b",
+      "sha256": "bd0589129fd15f4846d7272d39b2d062ab215c03781c1d741e9e5949fb1d7d3e"
+    },
+    {
+      "name": "partitions.bin",
+      "address": 32768,
+      "size": 3072,
+      "md5": "2ddc2d5f85b2c5288013adbe45d9cb7b",
+      "sha256": "0a8b5720e7b77ff11f1462458c3a509dee79224e5279898f26d6a2e3ae0517b7"
+    },
+    {
+      "name": "boot_app0.bin",
+      "address": 57344,
+      "size": 8192,
+      "md5": "e6327541e2dc394ca2c3b3280ac0f39f",
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+    },
+    {
+      "name": "firmware.bin",
+      "address": 65536,
+      "size": 1540144,
+      "md5": "60b9e3ee66846e38c2d604ee48453193",
+      "sha256": "82eb42bf17603a73683853c72a46b240837ce9995c40035c5658fb9d62ffc008"
+    }
+  ],
+  "partition": {
+    "name": "partitions.bin",
+    "address": 32768,
+    "size": 3072,
+    "md5": "2ddc2d5f85b2c5288013adbe45d9cb7b",
+    "sha256": "0a8b5720e7b77ff11f1462458c3a509dee79224e5279898f26d6a2e3ae0517b7"
+  },
+  "ota": {
+    "name": "boot_app0.bin",
+    "address": 57344,
+    "size": 8192,
+    "md5": "e6327541e2dc394ca2c3b3280ac0f39f",
+    "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+  },
+  "app1EmptyMd5": "6ae59e64850377ee5470c854761551ea",
+  "baselines": [
+    {
+      "version": "2.0",
+      "size": 1540144,
+      "md5": "60b9e3ee66846e38c2d604ee48453193"
+    },
+    {
+      "version": "2.0-RC7",
+      "size": 1540176,
+      "md5": "bcd40f2d0a4b53e84ed6f8db594afda7"
+    },
+    {
+      "version": "1.9",
+      "size": 1483616,
+      "md5": "3313a0520dd4eaf4ac8d4ce5480d4db1"
+    }
+  ]
+}
