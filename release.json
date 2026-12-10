@@ -1,5 +1,5 @@
 {
-  "version": "2.0",
+  "version": "2.1",
   "edition": "PUBLIC",
   "images": [
     {
@@ -26,9 +26,9 @@
     {
       "name": "firmware.bin",
       "address": 65536,
-      "size": 1540144,
-      "md5": "60b9e3ee66846e38c2d604ee48453193",
-      "sha256": "82eb42bf17603a73683853c72a46b240837ce9995c40035c5658fb9d62ffc008"
+      "size": 1561056,
+      "md5": "9d6983a9834d83d333ac6b7c4ed3f2f7",
+      "sha256": "f72f8856067845980d3f43562775a0101418f56dc014a8f7ee9acc1a726b6998"
     }
   ],
   "partition": {
@@ -61,6 +61,11 @@
       "version": "1.9",
       "size": 1483616,
       "md5": "3313a0520dd4eaf4ac8d4ce5480d4db1"
+    },
+    {
+      "version": "2.1",
+      "size": 1561056,
+      "md5": "9d6983a9834d83d333ac6b7c4ed3f2f7"
     }
   ]
 }
