@@ -23,11 +23,11 @@ async function resetNormalBoot(p){
    const result=await Promise.race([reader.read(),new Promise(resolve=>{timer=setTimeout(()=>resolve(null),Math.max(1,deadline-Date.now()));})]);clearTimeout(timer);
    if(!result||result.done)break;
    boot=(boot+decoder.decode(result.value,{stream:true})).slice(-4096);
-   if(/Macximum Miner firmware v2\.1(?:\r?\n|$)/.test(boot)){observed=true;break;}
+   if(/Macximum Miner firmware v2\.2 GM(?:\r?\n|$)/.test(boot)){observed=true;break;}
   }
  }catch(e){line('Boot observation unavailable: '+e.message);}
  finally{clearTimeout(timer);if(reader){try{await reader.cancel();}catch(e){line('Reader cancel: '+e.message);}reader.releaseLock();}}
- line(observed?'v2.1 firmware boot banner observed.':'Firmware boot banner not observed; check LCD.');
+ line(observed?'v2.2 GM firmware boot banner observed.':'Firmware boot banner not observed; check LCD.');
  await pins(false,false);
  return observed;
 }
@@ -46,12 +46,12 @@ async function releasePort(reset){let warnings=[],observed=false;const p=port;
  connected=false;warnings.forEach(line);return {warnings,observed};
 }
 async function init(){controls();try{
- const r=await fetch('release.json',{cache:'no-store'});if(!r.ok)throw Error('Firmware release files not prepared');const m=await r.json();if(m.version!=='2.1'||m.edition!=='PUBLIC')throw Error('Unsupported release');
+ const r=await fetch('release.json',{cache:'no-store'});if(!r.ok)throw Error('Firmware release files not prepared');const m=await r.json();if(m.version!=='2.2'||m.edition!=='PUBLIC')throw Error('Unsupported release');
  const layout=[['bootloader.bin',4096,32768],['partitions.bin',32768,36864],['boot_app0.bin',57344,65536],['firmware.bin',65536,0x1f0000]];
  if(!Array.isArray(m.images)||m.images.length!==4)throw Error('Invalid image list');images=[];
  for(let i=0;i<4;i++){const p=m.images[i], [name,address,end]=layout[i];if(p.name!==name||p.address!==address||!Number.isInteger(p.size)||p.size<=0||p.size%4||p.address+p.size>end||!/^[a-f0-9]{32}$/.test(p.md5))throw Error('Invalid image layout');const f=await fetch('firmware/'+name,{cache:'no-store'});if(!f.ok)throw Error('Missing '+name);const data=new Uint8Array(await f.arrayBuffer());if(data.length!==p.size||hex(await crypto.subtle.digest('SHA-256',data))!==p.sha256)throw Error('Integrity failure: '+name);images.push({...p,data});line('Verified '+name);}
  if(!window.isSecureContext||!navigator.serial)throw Error('Use desktop Chrome or Edge');
- api=await import('https://unpkg.com/esptool-js@0.7.1/bundle.js');if(!api.Transport||!api.ESPLoader)throw Error('Invalid loader library');release=m;$('banner').innerHTML='<strong>Public v2.1</strong><span>Verified firmware files. New installations require your own pool and wallet.</span>';$('releaseTag').textContent='FIRMWARE RELEASE';$('version').textContent='v'+m.version;$('releaseSub').textContent='Freenove 2.8-inch · verified files';status('Ready to connect at 115200 baud.');
+ api=await import('https://unpkg.com/esptool-js@0.7.1/bundle.js');if(!api.Transport||!api.ESPLoader)throw Error('Invalid loader library');release=m;$('banner').innerHTML='<strong>Public v2.2 GM</strong><span>Verified firmware files. New installations require your own pool and wallet.</span>';$('releaseTag').textContent='FIRMWARE RELEASE';$('version').textContent='v'+m.version;$('releaseSub').textContent='Freenove 2.8-inch · verified files';status('Ready to connect at 115200 baud.');
  }catch(e){$('version').textContent='Unavailable';$('releaseSub').textContent='See status below';status('Installation unavailable: '+e.message+'. No device has been written.');}finally{controls();}}
 $('connect').onclick=async()=>{if(!api||!release||busy||port)return;verified=false;classic=false;chosen=mode();$('progressBox').hidden=true;busy=true;step(2);controls();try{port=await navigator.serial.requestPort();transport=new api.Transport(port,true);loader=new api.ESPLoader({transport,baudrate:Number($('baud').value),terminal:{clean(){},writeLine:line,write:log},debugLogging:false});$('log').textContent='';status('Connecting automatically…');const chip=await loader.main();if(loader.chip.CHIP_NAME!=='ESP32'||loader.secureDownloadMode||!loader.IS_STUB)throw Error('Unsupported device or programming mode');classic=true;const id=await loader.readFlashId();if(((id>>>16)&255)!==0x16||![id&255,(id>>>8)&255].every(x=>x!==0&&x!==255))throw Error('Expected readable 4 MB flash; not verified');
 const macs=[...$('log').textContent.matchAll(/MAC:\s*([0-9a-f:]{17})/gi)];const mac=macs.at(-1)?.[1];if(!mac)throw Error('Device MAC could not be verified');const device='MX-'+mac.replaceAll(':','').slice(-6).toUpperCase();
