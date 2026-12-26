@@ -8,8 +8,8 @@
     "sha256": "bd0589129fd15f4846d7272d39b2d062ab215c03781c1d741e9e5949fb1d7d3e"
   },
   "firmware.bin": {
-    "bytes": 1816848,
-    "sha256": "20e34201558cd5ab407edea906aa25c0d91d230bc4fac65f8cfe36bc1bd6f63c"
+    "bytes": 1816704,
+    "sha256": "a25cbda9657e4c646e8c7df311704295860b0d66366bbf3ea6bdfda5bd319735"
   },
   "partitions.bin": {
     "bytes": 3072,
